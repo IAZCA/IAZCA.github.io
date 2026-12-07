@@ -22,10 +22,11 @@
     {t:'Night Out',d:'Album 04',poster:M+'night1.jpg',photos:[M+'night1.jpg',M+'night2.jpg',M+'night3.jpg']},
     {t:'Mom',d:'Album 05',poster:M+'mom1.jpg',photos:[M+'mom1.jpg']}
   ];
-  /* Marketing: one screen per client; works are that client's pieces, newest first. tall = a 9:16 phone video. */
+  /* Marketing: one screen per client, showing its logo (logo:true = fit the picture, don't crop it).
+     Pressing it turns the ring to that client's works, newest first. tall = a 9:16 phone video. */
   var marketing=[
-    {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk.jpg',clip:M+'vxk.mp4',works:[
-      {t:'Reintroduction Video',src:'vxk-reintro.mp4',poster:M+'vxk.jpg',tall:true}
+    {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk-logo.png',logo:true,works:[
+      {t:'Reintroduction Video',d:'Virtual X Kitchen · Short-form video',src:'vxk-reintro.mp4',clip:M+'vxk.mp4',poster:M+'vxk.jpg',tall:true}
     ]}
   ];
   videos.forEach(function(x){x.kind='Video'});sound.forEach(function(x){x.kind='Sound'});albums.forEach(function(x){x.kind='Photos'});marketing.forEach(function(x){x.kind='Marketing'});
