@@ -22,10 +22,16 @@
     {t:'Night Out',d:'Album 04',poster:M+'night1.jpg',photos:[M+'night1.jpg',M+'night2.jpg',M+'night3.jpg']},
     {t:'Mom',d:'Album 05',poster:M+'mom1.jpg',photos:[M+'mom1.jpg']}
   ];
-  videos.forEach(function(x){x.kind='Video'});sound.forEach(function(x){x.kind='Sound'});albums.forEach(function(x){x.kind='Photos'});
+  /* Marketing: one screen per client; works are that client's pieces, newest first. tall = a 9:16 phone video. */
+  var marketing=[
+    {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk.jpg',clip:M+'vxk.mp4',works:[
+      {t:'Reintroduction Video',src:'vxk-reintro.mp4',poster:M+'vxk.jpg',tall:true}
+    ]}
+  ];
+  videos.forEach(function(x){x.kind='Video'});sound.forEach(function(x){x.kind='Sound'});albums.forEach(function(x){x.kind='Photos'});marketing.forEach(function(x){x.kind='Marketing'});
   var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Sora:wght@200;300;400;600&family=Space+Mono:wght@400;700&display=swap';document.head.appendChild(fl);
 
-  var IZ=window.IZ={videos:videos,sound:sound,albums:albums,all:videos.concat(albums,sound),
+  var IZ=window.IZ={videos:videos,sound:sound,albums:albums,marketing:marketing,all:videos.concat(albums,sound,marketing),
     name:'Ivan Alexander Zapata',role:'Creative Director · Video Editor · Storyteller',
     tagline:'Impressed yet? The show’s just starting.',
     about:'Audio Video Media Production graduate determined to create appealing projects that engage viewers. His short film placed top two at the Maryland Film Festival 2018, and he co-founded the photography business 3/5ths Production. His drive to create comes from his lifelong dream to entertain and bring joy to those who view his work.',
@@ -68,8 +74,11 @@
     close.textContent='×';close.setAttribute('aria-label','Close');
     cap.innerHTML='<b></b><span></span>';cap.firstChild.textContent=x.t;cap.lastChild.textContent=x.d;
     function place(a){box.style.left=a.left+'px';box.style.top=a.top+'px';box.style.width=a.width+'px';box.style.height=a.height+'px'}
+    var works=x.works||null;
+    function now(){return works?works[idx]:x}
     function fit(){
       var W=innerWidth,H=innerHeight,flat=H<500,narrow=W<700;
+      if(now().tall){var th=H-(flat?16:narrow?190:150),tw=th*9/16,mw=W*(narrow?1:.9);if(tw>mw){tw=mw;th=tw*16/9}return{left:(W-tw)/2,top:flat?8:Math.max(64,(H-th)/2-30),width:tw,height:th}}
       if(x.photos){var pw=Math.min(W*(narrow?1:.92),1500),ph=H-(flat?16:narrow?190:150);return{left:(W-pw)/2,top:flat?8:Math.max(64,(H-ph)/2-30),width:pw,height:ph}}
       var w=Math.min(W*(narrow?1:.9),(H-(flat?16:170))*16/9),h=w*9/16;
       return{left:(W-w)/2,top:Math.max(8,(H-h)/2-(flat?0:24)),width:w,height:h};
@@ -80,20 +89,36 @@
     root.style.overflow='hidden';root.style.overscrollBehaviorY='none';
     box.getBoundingClientRect();
     requestAnimationFrame(function(){scrim.classList.add('on');cap.classList.add('on');close.classList.add('on');place(fit())});
-    function step(d){if(!photo)return;idx=(idx+d+x.photos.length)%x.photos.length;photo.src=x.photos[idx];cap.lastChild.textContent=(idx+1)+' of '+x.photos.length+' · swipe or tap for more'}
+    function worksCap(){cap.lastChild.textContent=works[idx].t+(works.length>1?' · '+(idx+1)+' of '+works.length+' · swipe for more':'')}
+    function play(m){if(m&&m.tagName==='VIDEO'){var pl=m.play();if(pl&&pl.catch)pl.catch(function(){})}}
+    function media(w){var m=null;
+      if(w.yt){m=document.createElement('iframe');m.src='https://www.youtube.com/embed/'+w.yt+'?autoplay=1&playsinline=1&rel=0';m.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';m.allowFullscreen=true;m.title=w.t;m.onload=isReady}
+      else if(w.src){m=document.createElement('video');m.src=w.src;m.controls=true;m.playsInline=true;m.setAttribute('playsinline','');m.onloadeddata=isReady}
+      return m}
+    function step(d){
+      if(works){if(works.length<2||done)return;idx=(idx+d+works.length)%works.length;var m=media(works[idx]);if(n)n.remove();n=m;poster.src=works[idx].poster||x.poster;if(n)box.insertBefore(n,poster);play(n);worksCap();place(fit());return}
+      if(!photo)return;idx=(idx+d+x.photos.length)%x.photos.length;photo.src=x.photos[idx];cap.lastChild.textContent=(idx+1)+' of '+x.photos.length+' · swipe or tap for more'}
     var n=null,ready=false,grown=false;
     function reveal(){if(ready&&grown&&!done)poster.style.opacity=0}
     function isReady(){ready=true;reveal()}
-    if(x.yt){n=document.createElement('iframe');n.src='https://www.youtube.com/embed/'+x.yt+'?autoplay=1&playsinline=1&rel=0';n.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';n.allowFullscreen=true;n.title=x.t;n.onload=isReady}
-    else if(x.src){n=document.createElement('video');n.src=x.src;n.controls=true;n.playsInline=true;n.setAttribute('playsinline','');n.onloadeddata=isReady}
+    if(works){n=media(works[0]);worksCap()}
+    else if(x.yt||x.src)n=media(x);
     else if(x.photos){n=photo=document.createElement('img');n.alt=x.t;n.onload=isReady;n.src=x.photos[0];n.style.cursor='pointer';n.onclick=function(e){var q=box.getBoundingClientRect();step(e.clientX<q.left+q.width*.3?-1:1)};cap.lastChild.textContent=x.photos.length>1?'1 of '+x.photos.length+' \u00b7 swipe or tap for more':''}
-    if(n){box.insertBefore(n,poster);if(x.src){var pl=n.play();if(pl&&pl.catch)pl.catch(function(){})}}
+    if(n){box.insertBefore(n,poster);play(n)}
+    /* A click anywhere outside the picture closes the player: the dark room, or the black bars around a video */
+    box.addEventListener('click',function(e){
+      if(performance.now()-born<450)return;
+      var t=e.target;if(t===box){shut();return}
+      if(t.tagName!=='VIDEO'||!t.videoWidth)return;
+      var q=t.getBoundingClientRect(),s=Math.min(q.width/t.videoWidth,q.height/t.videoHeight),cw=t.videoWidth*s,ch=t.videoHeight*s,l=q.left+(q.width-cw)/2,tp=q.top+(q.height-ch)/2;
+      if(e.clientX<l-2||e.clientX>l+cw+2||e.clientY<tp-2||e.clientY>tp+ch+2){e.preventDefault();shut()}
+    });
     setTimeout(function(){grown=true;reveal()},620);
     setTimeout(isReady,3000);
     var sx=0,sy=0,st=false;
     function down(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=true}
     function up(e){if(!st)return;st=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-      if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.3)shut();else if(photo&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();step(dx<0?1:-1)}}
+      if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.3)shut();else if((photo||works)&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();step(dx<0?1:-1)}}
     [scrim,box].forEach(function(n){n.addEventListener('touchstart',down,{passive:true});n.addEventListener('touchend',up)});
     scrim.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
     function refit(){place(fit())}

@@ -110,7 +110,8 @@ html,body{height:100%;overflow:hidden;background:var(--ink)}
 
 .tabs{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--ink)}
 .tabs::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(to top,var(--ink),transparent);pointer-events:none}
-.tabs a{flex:1 1 0;max-width:140px;height:60px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--dim);transition:color .4s var(--ease)}
+.tabs a{flex:1 1 auto;padding:0 4px;max-width:140px;height:60px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--dim);transition:color .4s var(--ease)}
+@media(max-width:359px){.tabs a{font-size:13px}}
 .tabs a[aria-current]{color:var(--paper)}
 .tabs a:focus-visible{outline-offset:-6px}
 .tabs i{position:absolute;left:0;top:0;width:22px;height:2px;border-radius:2px;background:var(--gold);transition:transform .7s var(--ease)}
@@ -194,7 +195,8 @@ var mod=function(a,n){return((a%n)+n)%n},pad=function(n){return('0'+n).slice(-2)
 var ROOMS=[
   {id:'videos',label:'Videos',group:'videos',items:IZ.videos,act:'Play',at:0},
   {id:'photos',label:'Photos',group:'albums',items:IZ.albums,act:'View album',at:0},
-  {id:'sound',label:'Sound',group:'sound',items:IZ.sound,act:'Listen',at:0}];
+  {id:'sound',label:'Sound',group:'sound',items:IZ.sound,act:'Listen',at:0},
+  {id:'marketing',label:'Marketing',group:'marketing',items:IZ.marketing,act:'View work',at:0}];
 
 /* Words */
 var parts=IZ.name.split(' ');
@@ -235,7 +237,7 @@ var probe=cap.cloneNode(true);probe.removeAttribute('id');probe.removeAttribute(
 function fill(box,r,x,i){
   box.querySelector('.n').textContent=pad(i+1)+' / '+pad(r.items.length);
   box.querySelector('.t').textContent=x.t;
-  box.querySelector('.d').textContent=x.photos?x.d+' · '+x.photos.length+(x.photos.length>1?' photos':' photo'):x.d;
+  box.querySelector('.d').textContent=x.photos?x.d+' · '+x.photos.length+(x.photos.length>1?' photos':' photo'):x.works?x.d+' · '+x.works.length+(x.works.length>1?' pieces':' piece'):x.d;
 }
 function tallestCaption(){var m=0;ROOMS.forEach(function(r){r.items.forEach(function(x,i){fill(probe,r,x,i);m=Math.max(m,probe.offsetHeight)})});return m}
 function even(v){return Math.round(v/2)*2}
