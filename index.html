@@ -235,7 +235,7 @@ var probe=cap.cloneNode(true);probe.removeAttribute('id');probe.removeAttribute(
 function fill(box,r,x,i){
   box.querySelector('.n').textContent=pad(i+1)+' / '+pad(r.items.length);
   box.querySelector('.t').textContent=x.t;
-  box.querySelector('.d').textContent=x.photos?x.d+' · '+x.photos.length+' photos':x.d;
+  box.querySelector('.d').textContent=x.photos?x.d+' · '+x.photos.length+(x.photos.length>1?' photos':' photo'):x.d;
 }
 function tallestCaption(){var m=0;ROOMS.forEach(function(r){r.items.forEach(function(x,i){fill(probe,r,x,i);m=Math.max(m,probe.offsetHeight)})});return m}
 function even(v){return Math.round(v/2)*2}

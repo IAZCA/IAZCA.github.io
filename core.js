@@ -16,9 +16,11 @@
     {t:'Sputnik Sound Design',d:'A full soundscape built from scratch for an alien world — creature, environment, and machine.',src:'Sputnik_Sound%20Design%20Project%20-%20Trim.mp4',clip:M+'sputnik.mp4',poster:M+'sputnik.jpg'}
   ];
   var albums=[
-    {t:'Moonlite',d:'Album 01',poster:M+'moon1.jpg',photos:[M+'moon1.jpg',M+'moon2.jpg']},
+    {t:'Moonlite',d:'Album 01',poster:M+'moon1.jpg',photos:[M+'moon1.jpg',M+'moon3.jpg',M+'moon2.jpg',M+'moon4.jpg',M+'moon5.jpg',M+'moon6.jpg']},
     {t:'Dante’s Retreat',d:'Album 02',poster:M+'dante2.jpg',photos:[M+'dante1.jpg',M+'dante2.jpg',M+'dante3.jpg']},
-    {t:'Milk & Honey',d:'Album 03',poster:M+'honey1.jpg',photos:[M+'honey1.jpg',M+'honey2.jpg',M+'honey3.jpg']}
+    {t:'Milk & Honey',d:'Album 03',poster:M+'honey1.jpg',photos:[M+'honey1.jpg',M+'honey2.jpg',M+'honey3.jpg']},
+    {t:'Night Out',d:'Album 04',poster:M+'night1.jpg',photos:[M+'night1.jpg',M+'night2.jpg',M+'night3.jpg']},
+    {t:'Mom',d:'Album 05',poster:M+'mom1.jpg',photos:[M+'mom1.jpg']}
   ];
   videos.forEach(function(x){x.kind='Video'});sound.forEach(function(x){x.kind='Sound'});albums.forEach(function(x){x.kind='Photos'});
   var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800&family=Sora:wght@200;300;400;600&family=Space+Mono:wght@400;700&display=swap';document.head.appendChild(fl);
@@ -84,7 +86,7 @@
     function isReady(){ready=true;reveal()}
     if(x.yt){n=document.createElement('iframe');n.src='https://www.youtube.com/embed/'+x.yt+'?autoplay=1&playsinline=1&rel=0';n.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';n.allowFullscreen=true;n.title=x.t;n.onload=isReady}
     else if(x.src){n=document.createElement('video');n.src=x.src;n.controls=true;n.playsInline=true;n.setAttribute('playsinline','');n.onloadeddata=isReady}
-    else if(x.photos){n=photo=document.createElement('img');n.alt=x.t;n.onload=isReady;n.src=x.photos[0];n.style.cursor='pointer';n.onclick=function(e){var q=box.getBoundingClientRect();step(e.clientX<q.left+q.width*.3?-1:1)};cap.lastChild.textContent='1 of '+x.photos.length+' \u00b7 swipe or tap for more'}
+    else if(x.photos){n=photo=document.createElement('img');n.alt=x.t;n.onload=isReady;n.src=x.photos[0];n.style.cursor='pointer';n.onclick=function(e){var q=box.getBoundingClientRect();step(e.clientX<q.left+q.width*.3?-1:1)};cap.lastChild.textContent=x.photos.length>1?'1 of '+x.photos.length+' \u00b7 swipe or tap for more':''}
     if(n){box.insertBefore(n,poster);if(x.src){var pl=n.play();if(pl&&pl.catch)pl.catch(function(){})}}
     setTimeout(function(){grown=true;reveal()},620);
     setTimeout(isReady,3000);
