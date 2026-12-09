@@ -310,7 +310,7 @@ function sync(){
     var k=c+mod(i-c+HALF,POOL)-HALF;if(s.k===k)return;
     s.k=k;s.el.style.transform='rotateY('+(-k*STEP)+'deg) translateZ('+(-R)+'px)';
     var x=r.items[mod(k,r.items.length)];
-    if(s.x!==x){s.x=x;setPic(s.img,x);setPic(s.mimg,x);s.pill.textContent=r.act;s.el.classList.toggle('album',!!(x.photos||x.works));s.el.classList.toggle('logo',!!x.logo)}
+    if(s.x!==x){s.x=x;setPic(s.img,x);setPic(s.mimg,x);s.pill.textContent=x.act||r.act;s.el.classList.toggle('album',!!(x.photos||x.works));s.el.classList.toggle('logo',!!x.logo)}
   });
 }
 function render(){
