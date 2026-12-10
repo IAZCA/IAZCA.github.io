@@ -26,6 +26,7 @@
      Pressing it turns the ring to that client's works, newest first. tall = a 9:16 phone video. */
   var marketing=[
     {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk-logo.png',logo:true,works:[
+      {t:'Holiday Drinks Video',d:'Virtual X Kitchen · Short-form video',src:'vxk-holiday-drinks.mp4',clip:M+'vxk-drinks.mp4',poster:M+'vxk-drinks.jpg',tall:true},
       {t:'Menu Item',d:'Virtual X Kitchen · $5 holiday drinks',poster:M+'vxk-menu1.jpg',act:'View',photos:[M+'vxk-menu1.jpg',M+'vxk-menu2.jpg',M+'vxk-menu3.jpg',M+'vxk-menu4.jpg',M+'vxk-menu5.jpg']},
       {t:'Reintroduction Video',d:'Virtual X Kitchen · Short-form video',src:'vxk-reintro.mp4',clip:M+'vxk.mp4',poster:M+'vxk.jpg',tall:true}
     ]}
