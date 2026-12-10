@@ -23,12 +23,20 @@
     {t:'Mom',d:'Album 05',poster:M+'mom1.jpg',photos:[M+'mom1.jpg']}
   ];
   /* Marketing: one screen per client, showing its logo (logo:true = fit the picture, don't crop it).
-     Pressing it turns the ring to that client's works, newest first. tall = a 9:16 phone video. */
+     Pressing it opens that client's case study page: who they are, then each piece, newest first, with its views and likes. tall = a 9:16 phone video. */
   var marketing=[
-    {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk-logo.png',logo:true,works:[
-      {t:'Holiday Drinks Video',d:'Virtual X Kitchen · Short-form video',src:'vxk-holiday-drinks.mp4',clip:M+'vxk-drinks.mp4',poster:M+'vxk-drinks.jpg',tall:true},
-      {t:'Menu Item',d:'Virtual X Kitchen · $5 holiday drinks',poster:M+'vxk-menu1.jpg',act:'View',photos:[M+'vxk-menu1.jpg',M+'vxk-menu2.jpg',M+'vxk-menu3.jpg',M+'vxk-menu4.jpg',M+'vxk-menu5.jpg']},
-      {t:'Reintroduction Video',d:'Virtual X Kitchen · Short-form video',src:'vxk-reintro.mp4',clip:M+'vxk.mp4',poster:M+'vxk.jpg',tall:true}
+    {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk-logo.png',logo:true,since:'Nov 2026',
+     about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
+     /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
+     asOf:'Dec 9, 2026',works:[
+      {t:'Holiday Drinks Video',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-holiday-drinks.mp4',clip:M+'vxk-drinks.mp4',poster:M+'vxk-drinks.jpg',tall:true,
+       blurb:'A made-to-order montage launching Boba Chai’s five new $5 holiday drinks. Every clip is reframed and colour-matched, and the offer pops in at the end.',
+       stats:{tiktok:[203,5],instagram:[7870,68],youtube:null}},
+      {t:'$5 Holiday Drinks Menu',d:'Virtual X Kitchen · Menu photos',when:'Dec 2026',kind:'Menu photos',poster:M+'vxk-menu1.jpg',act:'View',photos:[M+'vxk-menu1.jpg',M+'vxk-menu2.jpg',M+'vxk-menu3.jpg',M+'vxk-menu4.jpg',M+'vxk-menu5.jpg'],
+       blurb:'Five menu photos for the new holiday drinks: Winter Berry Refresher, Pistachio Milk Tea and three hot chocolates. They’re live on the Virtual X Kitchen online menu.'},
+      {t:'Reintroduction Video',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-reintro.mp4',clip:M+'vxk.mp4',poster:M+'vxk.jpg',tall:true,
+       blurb:'A 44-second reintroduction to Virtual X Kitchen and its kitchens, with word-by-word captions timed to the voice.',
+       stats:{tiktok:[805,28],instagram:[2764,69],youtube:null}}
     ]}
   ];
   videos.forEach(function(x){x.kind='Video'});sound.forEach(function(x){x.kind='Sound'});albums.forEach(function(x){x.kind='Photos'});marketing.forEach(function(x){x.kind='Marketing'});
