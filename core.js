@@ -29,6 +29,12 @@
      about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
      /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
      asOf:'Dec 9, 2026',works:[
+      {t:'New $5 Drinks Poster',d:'Virtual X Kitchen · Poster',when:'Dec 2026',kind:'Poster',poster:M+'vxk-poster1.jpg',act:'View',photos:[M+'vxk-poster1.jpg'],
+       blurb:'A poster for Boba Chai’s new $5 drinks: the Frozen Hot Chocolate standing on a snowy mountain peak under a pink and blue sky.',
+       where:'Not posted yet'},
+      {t:'Holiday Hot Chocolate Poster',d:'Virtual X Kitchen · Poster',when:'Dec 2026',kind:'Poster',poster:M+'vxk-poster2.jpg',act:'View',photos:[M+'vxk-poster2.jpg'],
+       blurb:'A cozy holiday poster: a Boba Chai hot chocolate in front of glowing holiday lights, with a hand reaching for a plate of cookies.',
+       where:'Not posted yet'},
       {t:'Holiday Drinks Video',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-holiday-drinks.mp4',clip:M+'vxk-drinks.mp4',poster:M+'vxk-drinks.jpg',tall:true,
        blurb:'A made-to-order montage launching Boba Chai’s five new $5 holiday drinks. Every clip is reframed and colour-matched, and the offer pops in at the end.',
        stats:{tiktok:[203,5],instagram:[7870,68],youtube:null}},

@@ -499,7 +499,7 @@ function openCase(x){
         v+=s[0];l+=s[1];return '<tr><td>'+p[1]+'</td><td>'+num(s[0])+'</td><td>'+num(s[1])+'</td></tr>';
       }).join('')+'</tbody><tfoot><tr><td>Total</td><td>'+num(v)+'</td><td>'+num(l)+'</td></tr></tfoot></table><div class="cs-k cs-asof">Public counts as of '+esc(x.asOf)+'</div>';
       V+=v;L+=l;
-    }else stats='<span class="cs-where">Live on the online menu</span>';
+    }else stats='<span class="cs-where">'+esc(w.where||'Live on the online menu')+'</span>';
     var kind=w.kind||(w.photos?'Photos':'Short-form video');
     return '<article class="cs-row"><button class="cs-media" type="button" data-w="'+i+'" aria-label="'+esc((w.photos?'View: ':'Play: ')+w.t)+'"><img src="'+w.poster+'" alt="" loading="lazy"><span>'+(w.photos?'View '+w.photos.length:'▶ Play')+'</span></button>'+
       '<div class="cs-d"><div class="cs-k">'+String(i+1).padStart(2,'0')+' · '+esc(kind)+' · '+esc(w.when||'')+'</div><h3>'+esc(w.t)+'</h3><p>'+esc(w.blurb||'')+'</p>'+stats+'</div></article>';
