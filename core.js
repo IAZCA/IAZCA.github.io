@@ -29,6 +29,9 @@
      about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
      /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
      asOf:'Dec 9, 2026',works:[
+      {t:'Chef Nomie in Cancun',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-nomie-cancun.mp4',clip:M+'vxk-nomie.mp4',poster:M+'vxk-nomie.jpg',tall:true,
+       blurb:'A 65-second travel story: Chef Nomie goes on vacation to Cancun and ends up cooking for the resort. Animated captions, pop-in dishes and a sound mix built around his voice-over.',
+       where:'New release'},
       {t:'New $5 Drinks Poster',d:'Virtual X Kitchen · Poster',when:'Dec 2026',kind:'Poster',poster:M+'vxk-poster1.jpg',act:'View',photos:[M+'vxk-poster1.jpg'],
        blurb:'A poster for Boba Chai’s new $5 drinks: the Frozen Hot Chocolate standing on a snowy mountain peak under a pink and blue sky.',
        where:'Not posted yet'},
