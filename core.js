@@ -29,6 +29,9 @@
      about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
      /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
      asOf:'Dec 9, 2026',works:[
+      {t:'Catering Vibes',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-catering-vibes.mp4',clip:M+'vxk-catering.mp4',poster:M+'vxk-catering.jpg',tall:true,
+       blurb:'A 20-second montage of real catered events, cut to the beat: the food, the buffet lines and the people enjoying it. Colour-matched clips, an opening title and an animated logo ending.',
+       where:'New release'},
       {t:'Chef Nomie in Cancun',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-nomie-cancun.mp4',clip:M+'vxk-nomie.mp4',poster:M+'vxk-nomie.jpg',tall:true,
        blurb:'A 65-second travel story: Chef Nomie goes on vacation to Cancun and ends up cooking for the resort. Animated captions, pop-in dishes and a sound mix built around his voice-over.',
        where:'New release'},
