@@ -29,6 +29,9 @@
      about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
      /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
      asOf:'Dec 9, 2026',works:[
+      {t:'Nomie\'s POV: The Chaat Station',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-chaat-station.mp4',clip:M+'vxk-chaat.mp4',poster:M+'vxk-chaat.jpg',tall:true,
+       blurb:'A 35-second reel from behind the pani puri table, filmed in first person. Camera moves that follow each guest, a pop-in dish, comedy sound effects and an outro cut to a bhangra beat.',
+       where:'New release'},
       {t:'Catering Vibes',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-catering-vibes.mp4',clip:M+'vxk-catering.mp4',poster:M+'vxk-catering.jpg',tall:true,
        blurb:'A 20-second montage of real catered events, cut to the beat: the food, the buffet lines and the people enjoying it. Colour-matched clips, an opening title and an animated logo ending.',
        where:'New release'},
