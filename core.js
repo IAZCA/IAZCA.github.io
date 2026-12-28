@@ -29,6 +29,12 @@
      about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
      /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
      asOf:'Dec 9, 2026',works:[
+      {t:'Nihari Birria Tacos: The Taste Test',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-nihari-taste-test.mp4',clip:M+'vxk-nihari.mp4',poster:M+'vxk-nihari.jpg',tall:true,
+       blurb:'A 1:50 cooking reel with Chef Nomie: from cutting the beef and slow cooking it to crisping the tortillas, the first bites and a naan version. Voice-over, animated captions, sound effects and music.',
+       where:'Posted on Instagram'},
+      {t:'$5 Holiday Drinks Post',d:'Virtual X Kitchen · Graphic',when:'Dec 2026',kind:'Graphic',poster:M+'vxk-holiday5.jpg',act:'View',photos:[M+'vxk-holiday5.jpg'],
+       blurb:'A holiday photo collage for Boba Chai’s new $5 drinks, framed with winter greenery. It is the cover of the holiday carousel on Instagram.',
+       where:'Posted on Instagram'},
       {t:'Happy Holidays Carousel',d:'Virtual X Kitchen · Instagram carousel',when:'Dec 2026',kind:'Carousel',poster:M+'vxk-xmas3.jpg',act:'View',photos:[M+'vxk-xmas1.jpg',M+'vxk-xmas2.jpg',M+'vxk-xmas3.jpg'],
        blurb:'A three-slide holiday post: Boba Chai’s $5 drinks, a Krazi Chick slide that moves on Instagram, and a wreath greeting with every Virtual X Kitchen brand.',
        where:'Posted on Instagram'},
