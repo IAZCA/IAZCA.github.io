@@ -126,6 +126,12 @@ html,body{height:100%;overflow:hidden;background:var(--ink)}
 .cs-facts{width:100%;display:flex;flex-wrap:wrap;gap:16px 40px}
 .cs-facts b{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--gold)}
 .cs-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.cs-jump button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:30px;background:none;color:var(--paper);font:inherit;font-size:14px;cursor:pointer;transition:border-color .3s var(--ease)}
+.cs-jump i{font-style:normal;color:var(--gold);margin-left:8px}
+.cs-sec{scroll-margin-top:calc(env(safe-area-inset-top) + 112px);margin-bottom:44px}
+.cs-sec>h2{font-family:var(--display);font-weight:500;font-size:clamp(26px,3.4vw,36px);margin:0 0 20px;color:var(--gold)}
+.cs-sec>h2:focus{outline:none}
 .cs-row{display:flex;gap:32px;padding:30px 0;border-top:1px solid var(--line)}
 .cs-media{flex:0 0 200px;align-self:flex-start;aspect-ratio:9/16;position:relative;overflow:hidden;border:0;padding:0;border-radius:14px;background:#000;cursor:pointer}
 .cs-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
@@ -141,7 +147,7 @@ html,body{height:100%;overflow:hidden;background:var(--ink)}
 .cs-stats tfoot td{border-bottom:0;color:var(--gold)}
 .cs-where{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .cs-asof{margin-top:12px}
-@media(hover:hover){.cs-media:hover img{transform:scale(1.04)}.cs-back:hover{color:var(--paper)}}
+@media(hover:hover){.cs-media:hover img{transform:scale(1.04)}.cs-back:hover{color:var(--paper)}.cs-jump button:hover{border-color:var(--gold)}}
 @media(max-width:640px){.cs-row{flex-direction:column;gap:18px}.cs-media{flex:none;width:min(220px,62vw)}.cs-hero{padding:20px}.cs-logo{flex-basis:100%}}
 .tabs{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--ink)}
 .tabs::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(to top,var(--ink),transparent);pointer-events:none}
@@ -480,17 +486,23 @@ function show(i){
 var caseEl=null,caseX=null,PLAT=[['tiktok','TikTok'],['instagram','Instagram'],['youtube','YouTube']];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function num(n){return n.toLocaleString('en-US')}
+/* The case page's sections, in order. Motion graphics count as graphics. */
+var SECS=[['videos','Videos'],['graphics','Graphics'],['menu','Menu Items']];
+function secOf(w){return w.kind==='Menu photos'?'menu':w.src&&w.kind!=='Motion graphic'?'videos':'graphics'}
 function openCase(x){
   enter();liveOff();caseX=x;
   if(!caseEl){
     caseEl=document.createElement('section');caseEl.className='case scrolls';room.insertBefore(caseEl,mark);
     caseEl.addEventListener('click',function(e){
       if(e.target.closest('.cs-back')){closeCase();return}
+      var j=e.target.closest('[data-j]');
+      if(j){var h=caseEl.querySelector('#cs-'+j.dataset.j);h.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});h.firstChild.focus({preventScroll:true});return}
       var b=e.target.closest('[data-w]');if(b&&caseX)IZ.open(caseX.works[+b.dataset.w],b);
     });
   }
-  var V=0,L=0;
-  var rows=x.works.map(function(w,i){
+  var V=0,L=0,by={};
+  x.works.forEach(function(w,i){
+    var k=secOf(w),list=by[k]=by[k]||[];
     var stats='';
     if(w.stats){
       var v=0,l=0;
@@ -501,14 +513,17 @@ function openCase(x){
       V+=v;L+=l;
     }else stats='<span class="cs-where">'+esc(w.where||'Live on the online menu')+'</span>';
     var kind=w.kind||(w.photos?'Photos':'Short-form video');
-    return '<article class="cs-row"><button class="cs-media" type="button" data-w="'+i+'" aria-label="'+esc((w.photos?'View: ':'Play: ')+w.t)+'"><img src="'+w.poster+'" alt="" loading="lazy"><span>'+(w.photos?'View '+w.photos.length:'▶ Play')+'</span></button>'+
-      '<div class="cs-d"><div class="cs-k">'+String(i+1).padStart(2,'0')+' · '+esc(kind)+' · '+esc(w.when||'')+'</div><h3>'+esc(w.t)+'</h3><p>'+esc(w.blurb||'')+'</p>'+stats+'</div></article>';
-  }).join('');
+    list.push('<article class="cs-row"><button class="cs-media" type="button" data-w="'+i+'" aria-label="'+esc((w.photos?'View: ':'Play: ')+w.t)+'"><img src="'+w.poster+'" alt="" loading="lazy"><span>'+(w.photos?'View '+w.photos.length:'▶ Play')+'</span></button>'+
+      '<div class="cs-d"><div class="cs-k">'+String(list.length+1).padStart(2,'0')+' · '+esc(kind)+' · '+esc(w.when||'')+'</div><h3>'+esc(w.t)+'</h3><p>'+esc(w.blurb||'')+'</p>'+stats+'</div></article>');
+  });
+  var secs=SECS.filter(function(k){return by[k[0]]});
+  var jump='<nav class="cs-jump" aria-label="Sections">'+secs.map(function(k){return '<button type="button" data-j="'+k[0]+'">'+k[1]+'<i>'+by[k[0]].length+'</i></button>'}).join('')+'</nav>';
+  var rows=secs.map(function(k){return '<section class="cs-sec" id="cs-'+k[0]+'"><h2 tabindex="-1">'+k[1]+'</h2>'+by[k[0]].join('')+'</section>'}).join('');
   caseEl.setAttribute('aria-label',x.t+' case study');
   caseEl.innerHTML='<div class="cs-in"><button class="cs-back" type="button">‹ Marketing</button>'+
     '<div class="cs-hero"><div class="cs-logo"><img src="'+x.poster+'" alt="'+esc(x.t)+' logo"></div><div class="cs-txt"><div class="cs-k">Client · '+esc(x.d)+'</div><h2>'+esc(x.t)+'</h2><p>'+esc(x.about||'')+'</p></div>'+
     '<div class="cs-facts"><div><b>'+esc(x.since)+'–now</b><span class="cs-k">Working together</span></div><div><b>'+x.works.length+'</b><span class="cs-k">Pieces</span></div><div><b>'+num(V)+'</b><span class="cs-k">Views</span></div><div><b>'+num(L)+'</b><span class="cs-k">Likes</span></div></div></div>'+
-    rows+'</div>';
+    jump+rows+'</div>';
   caseEl.scrollTop=0;caseEl.classList.add('on');
   setTimeout(function(){var b=caseEl.querySelector('.cs-back');if(b)b.focus({preventScroll:true})},50);
 }
