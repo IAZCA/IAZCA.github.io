@@ -127,8 +127,15 @@ html,body{height:100%;overflow:hidden;background:var(--ink)}
 .cs-facts b{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--gold)}
 .cs-gain{width:100%;padding:22px 0;border:solid var(--line);border-width:1px 0}
 .cs-big{display:flex;flex-wrap:wrap;gap:12px clamp(20px,6vw,72px);margin:14px 0}
-.cs-big b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(25px,4.6vw,46px);line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}
-.cs-gain p{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
+.cs-big b{font-family:var(--display);font-weight:500;font-size:clamp(25px,4.6vw,46px);line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}
+.cs-big b{display:grid}
+.cs-size,.cs-live{grid-area:1/1;white-space:nowrap}
+.cs-size{visibility:hidden}
+.cs-live i{font-style:normal}
+.cs-gain .cs-acc{margin:14px 0 20px}
+.cs-note{display:grid}
+.cs-note p{grid-area:1/1;margin:0;color:var(--dim);font-size:13px;line-height:1.6;transition:opacity .35s var(--ease) .12s}
+.cs-note p[hidden]{display:block;opacity:0;visibility:hidden;transition:opacity .12s var(--ease),visibility 0s .12s}
 .cs-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .cs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
 .cs-jump button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:30px;background:none;color:var(--paper);font:inherit;font-size:14px;cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
@@ -497,12 +504,50 @@ function showSec(k){
   caseEl.querySelectorAll('.cs-sec').forEach(function(s){s.hidden=s.dataset.sec!==k});
   caseEl.querySelectorAll('[data-j]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.j===k)});
 }
+/* The client's numbers since I joined: both accounts together, then one at a time. n = views, likes, followers gained */
+var acc=[];
+function accounts(x){
+  var g=x.gain,list=PLAT.filter(function(p){return g[p[0]]}),all=[0,0,0,0,0],fol=[];
+  function n(a){var up=a[4]-a[3];return [num(a[1]),num(a[2]),(up>0?'+':'')+num(up)]}
+  var one=list.map(function(p){
+    var a=g[p[0]],still=a[3]===a[4];a.forEach(function(v,i){all[i]+=v});
+    fol.push(p[1]+(still?' steady at '+num(a[4]):' '+num(a[3])+' to '+num(a[4])));
+    return {t:p[1],n:n(a),p:'From '+a[0]+' '+p[1]+' posts. Followers '+(still?'steady at '+num(a[4]):'went from '+num(a[3])+' to '+num(a[4]))+'. Counts as of '+x.asOf+'.'};
+  });
+  return [{t:'All',n:n(all),p:'From all '+all[0]+' posts. Followers: '+fol.join(', ')+'. Counts as of '+x.asOf+'.'}].concat(one);
+}
+/* Digits flicker in place and lock from left to right. Timers, not frames, so a number can never get stuck half way.
+   Nothing moves across the screen, so it also runs with reduced motion, there without the brightness flicker. */
+function flick(el,to,wait){
+  clearTimeout(el.t);
+  var from=el.textContent,t0=Date.now()+wait,lock=380,gap=110,grow=300;
+  (function tick(){
+    var t=Date.now()-t0;
+    if(t<0){el.t=setTimeout(tick,-t);return}
+    if(t>=lock+gap*(to.length-1)){el.textContent=to;return}
+    var len=Math.round(from.length+(to.length-from.length)*Math.min(1,t/grow)),h='';
+    for(var i=0;i<len;i++){
+      var c=i<to.length?to[i]:'0';
+      if(t>=lock+gap*i&&i<to.length)h+=c;
+      else h+='<i'+(calm?'':' style="opacity:'+(.25+Math.random()*.6).toFixed(2)+'"')+'>'+(/\d/.test(c)?Math.floor(Math.random()*10):c)+'</i>';
+    }
+    el.innerHTML=h;
+    el.t=setTimeout(tick,calm?60:45);
+  })();
+}
+function showAcc(k){
+  caseEl.querySelectorAll('[data-a]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a===String(k))});
+  caseEl.querySelectorAll('.cs-live').forEach(function(e,i){flick(e,acc[k].n[+e.dataset.n],i*110)});
+  caseEl.querySelectorAll('.cs-note p').forEach(function(p,i){p.hidden=i!==k});
+}
 function openCase(x){
   enter();liveOff();caseX=x;
   if(!caseEl){
     caseEl=document.createElement('section');caseEl.className='case scrolls';room.insertBefore(caseEl,mark);
     caseEl.addEventListener('click',function(e){
       if(e.target.closest('.cs-back')){closeCase();return}
+      var a=e.target.closest('[data-a]');
+      if(a){if(a.getAttribute('aria-pressed')!=='true')showAcc(+a.dataset.a);return}
       var j=e.target.closest('[data-j]');
       if(j){showSec(j.dataset.j);return}
       var b=e.target.closest('[data-w]');if(b&&caseX)IZ.open(caseX.works[+b.dataset.w],b);
@@ -531,15 +576,15 @@ function openCase(x){
   caseEl.setAttribute('aria-label',x.t+' case study');
   var gain='',tot='<div><b>'+num(V)+'</b><span class="cs-k">Views</span></div><div><b>'+num(L)+'</b><span class="cs-k">Likes</span></div>';
   if(x.gain){
-    var g=[0,0,0,0,0],fol=[];
-    PLAT.forEach(function(p){
-      var a=x.gain[p[0]];if(!a)return;
-      a.forEach(function(n,i){g[i]+=n});
-      fol.push(p[1]+(a[3]===a[4]?' steady at '+num(a[4]):' '+num(a[3])+' to '+num(a[4])));
-    });
-    var up=g[4]-g[3];tot='';
-    gain='<div class="cs-gain"><div class="cs-k">Since I joined · '+esc(x.gain.from)+'</div><div class="cs-big"><div><b>'+num(g[1])+'</b><span class="cs-k">Views</span></div><div><b>'+num(g[2])+'</b><span class="cs-k">Likes</span></div><div><b>'+(up>0?'+':'')+num(up)+'</b><span class="cs-k">Followers</span></div></div>'+
-      '<p>From all '+g[0]+' TikTok and Instagram posts since then. Followers: '+fol.join(', ')+'. Counts as of '+esc(x.asOf)+'.</p></div>';
+    tot='';acc=accounts(x);
+    var big=function(i,label){
+      var w=acc.map(function(a){return a.n[i]}).sort(function(a,b){return b.length-a.length})[0];
+      return '<div><b><span class="cs-size" aria-hidden="true">'+w+'</span><span class="cs-live" data-n="'+i+'">'+acc[0].n[i]+'</span></b><span class="cs-k">'+label+'</span></div>';
+    };
+    gain='<div class="cs-gain"><div class="cs-k">Since I joined · '+esc(x.gain.from)+'</div>'+
+      '<div class="cs-jump cs-acc" role="group" aria-label="Show numbers for">'+acc.map(function(a,i){return '<button type="button" data-a="'+i+'" aria-pressed="'+!i+'">'+a.t+'</button>'}).join('')+'</div>'+
+      '<div class="cs-big">'+big(0,'Views')+big(1,'Likes')+big(2,'Followers')+'</div>'+
+      '<div class="cs-note" aria-live="polite">'+acc.map(function(a,i){return '<p'+(i?' hidden':'')+'>'+esc(a.p)+'</p>'}).join('')+'</div></div>';
   }
   caseEl.innerHTML='<div class="cs-in"><button class="cs-back" type="button">‹ Marketing</button>'+
     '<div class="cs-hero"><div class="cs-logo"><img src="'+x.poster+'" alt="'+esc(x.t)+' logo"></div><div class="cs-txt"><div class="cs-k">Client · '+esc(x.d)+'</div><h2>'+esc(x.t)+'</h2><p>'+esc(x.about||'')+'</p></div>'+
