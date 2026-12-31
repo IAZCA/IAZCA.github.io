@@ -27,46 +27,48 @@
   var marketing=[
     {t:'Virtual X Kitchen',d:'Social Media Marketing',poster:M+'vxk-logo.png',logo:true,since:'Nov 2026',
      about:'A halal virtual food hall in College Park, MD, next to the University of Maryland. I make their short-form videos, menu visuals and captions for TikTok and Instagram.',
-     /* stats = [views, likes] per platform, read by hand from the public posts on asOf; null = not posted there yet */
-     asOf:'Dec 9, 2026',works:[
+     /* gain = everything since the start date, per platform: [posts, views, likes, followers then, followers now]. It also counts posts that aren't in works */
+     gain:{from:'Nov 26, 2026',tiktok:[9,3820,142,523,528],instagram:[10,29127,444,2800,2800]},
+     /* stats = [views, likes] per platform, read by hand from the account insights on asOf; null = not posted there yet; text = shown as it is */
+     asOf:'Dec 30, 2026',works:[
       {t:'Nihari Birria Tacos: The Taste Test',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-nihari-taste-test.mp4',clip:M+'vxk-nihari.mp4',poster:M+'vxk-nihari.jpg',tall:true,
        blurb:'A 1:50 cooking reel with Chef Nomie: from cutting the beef and slow cooking it to crisping the tortillas, the first bites and a naan version. Voice-over, animated captions, sound effects and music.',
-       where:'Posted on Instagram'},
+       stats:{tiktok:[662,32],instagram:[2100,60],youtube:null}},
       {t:'$5 Holiday Drinks Post',d:'Virtual X Kitchen · Graphic',when:'Dec 2026',kind:'Graphic',poster:M+'vxk-holiday5.jpg',act:'View',photos:[M+'vxk-holiday5.jpg'],
        blurb:'A holiday photo collage for Boba Chai’s new $5 drinks, framed with winter greenery. It is the cover of the holiday carousel on Instagram.',
        where:'Posted on Instagram'},
       {t:'Happy Holidays Carousel',d:'Virtual X Kitchen · Instagram carousel',when:'Dec 2026',kind:'Carousel',poster:M+'vxk-xmas3.jpg',act:'View',photos:[M+'vxk-xmas1.jpg',M+'vxk-xmas2.jpg',M+'vxk-xmas3.jpg'],
        blurb:'A three-slide holiday post: Boba Chai’s $5 drinks, a Krazi Chick slide that moves on Instagram, and a wreath greeting with every Virtual X Kitchen brand.',
-       where:'Posted on Instagram'},
+       stats:{tiktok:null,instagram:[580,10],youtube:null}},
       {t:'Krazi Chick Holiday Animation',d:'Virtual X Kitchen · Motion graphic',when:'Dec 2026',kind:'Motion graphic',src:'vxk-krazi-chick.mp4',clip:M+'vxk-chick.mp4',poster:M+'vxk-chick.jpg',tall:true,
        blurb:'A furry green hand swings in, pulls a fry from the pile and slips away, with steam drifting over the plate. The second slide of the holiday carousel, shown here in its full-height version.',
-       where:'Posted on Instagram'},
+       stats:{tiktok:[94,3],instagram:'Slide 2 of the holiday carousel',youtube:null}},
       {t:'Holiday Hours',d:'Virtual X Kitchen · Motion graphic',when:'Dec 2026',kind:'Motion graphic',src:'vxk-holiday-hours.mp4',clip:M+'vxk-hours.mp4',poster:M+'vxk-hours.jpg',tall:true,
        blurb:'A moving holiday hours notice: the food truck drives in under falling snow, brakes and honks, with Chef Nomie peeking out in a Santa hat.',
-       where:'Posted on Instagram'},
+       stats:{tiktok:null,instagram:[473,6],youtube:null}},
       {t:'Nomie\'s POV: The Chaat Station',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-chaat-station.mp4',clip:M+'vxk-chaat.mp4',poster:M+'vxk-chaat.jpg',tall:true,
        blurb:'A 35-second reel from behind the pani puri table, filmed in first person. Camera moves that follow each guest, a pop-in dish, comedy sound effects and an outro cut to a bhangra beat.',
-       where:'New release'},
+       stats:{tiktok:[364,16],instagram:[2483,37],youtube:null}},
       {t:'Catering Vibes',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-catering-vibes.mp4',clip:M+'vxk-catering.mp4',poster:M+'vxk-catering.jpg',tall:true,
        blurb:'A 20-second montage of real catered events, cut to the beat: the food, the buffet lines and the people enjoying it. Colour-matched clips, an opening title and an animated logo ending.',
-       where:'New release'},
+       stats:{tiktok:[237,8],instagram:[659,23],youtube:null}},
       {t:'Chef Nomie in Cancun',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-nomie-cancun.mp4',clip:M+'vxk-nomie.mp4',poster:M+'vxk-nomie.jpg',tall:true,
        blurb:'A 65-second travel story: Chef Nomie goes on vacation to Cancun and ends up cooking for the resort. Animated captions, pop-in dishes and a sound mix built around his voice-over.',
-       where:'New release'},
+       stats:{tiktok:[271,9],instagram:[1258,62],youtube:null}},
       {t:'New $5 Drinks Poster',d:'Virtual X Kitchen · Poster',when:'Dec 2026',kind:'Poster',poster:M+'vxk-poster1.jpg',act:'View',photos:[M+'vxk-poster1.jpg'],
        blurb:'A poster for Boba Chai’s new $5 drinks: the Frozen Hot Chocolate standing on a snowy mountain peak under a pink and blue sky.',
-       where:'Posted on Instagram'},
+       stats:{tiktok:[207,6],instagram:[760,7],youtube:null}},
       {t:'Holiday Hot Chocolate Poster',d:'Virtual X Kitchen · Poster',when:'Dec 2026',kind:'Poster',poster:M+'vxk-poster2.jpg',act:'View',photos:[M+'vxk-poster2.jpg'],
        blurb:'A cozy holiday poster: a Boba Chai hot chocolate in front of glowing holiday lights, with a hand reaching for a plate of cookies.',
        where:'Not posted yet'},
       {t:'Holiday Drinks Video',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-holiday-drinks.mp4',clip:M+'vxk-drinks.mp4',poster:M+'vxk-drinks.jpg',tall:true,
        blurb:'A made-to-order montage launching Boba Chai’s five new $5 holiday drinks. Every clip is reframed and colour-matched, and the offer pops in at the end.',
-       stats:{tiktok:[203,5],instagram:[7870,68],youtube:null}},
+       stats:{tiktok:[435,16],instagram:[16121,120],youtube:null}},
       {t:'$5 Holiday Drinks Menu',d:'Virtual X Kitchen · Menu photos',when:'Dec 2026',kind:'Menu photos',poster:M+'vxk-menu1.jpg',act:'View',photos:[M+'vxk-menu1.jpg',M+'vxk-menu2.jpg',M+'vxk-menu3.jpg',M+'vxk-menu4.jpg',M+'vxk-menu5.jpg'],
        blurb:'Five menu photos for the new holiday drinks: Winter Berry Refresher, Pistachio Milk Tea and three hot chocolates. They’re live on the Virtual X Kitchen online menu.'},
       {t:'Reintroduction Video',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-reintro.mp4',clip:M+'vxk.mp4',poster:M+'vxk.jpg',tall:true,
        blurb:'A 44-second reintroduction to Virtual X Kitchen and its kitchens, with word-by-word captions timed to the voice.',
-       stats:{tiktok:[805,28],instagram:[2764,69],youtube:null}}
+       stats:{tiktok:[1147,37],instagram:[2944,73],youtube:null}}
     ]}
   ];
   videos.forEach(function(x){x.kind='Video'});sound.forEach(function(x){x.kind='Sound'});albums.forEach(function(x){x.kind='Photos'});marketing.forEach(function(x){x.kind='Marketing'});

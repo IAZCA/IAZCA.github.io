@@ -125,6 +125,10 @@ html,body{height:100%;overflow:hidden;background:var(--ink)}
 .cs-txt p{margin:0;color:var(--dim);font-size:15px;line-height:1.6}
 .cs-facts{width:100%;display:flex;flex-wrap:wrap;gap:16px 40px}
 .cs-facts b{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--gold)}
+.cs-gain{width:100%;padding:22px 0;border:solid var(--line);border-width:1px 0}
+.cs-big{display:flex;flex-wrap:wrap;gap:12px clamp(20px,6vw,72px);margin:14px 0}
+.cs-big b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(25px,4.6vw,46px);line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums}
+.cs-gain p{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
 .cs-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .cs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
 .cs-jump button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:30px;background:none;color:var(--paper);font:inherit;font-size:14px;cursor:pointer;transition:border-color .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
@@ -512,8 +516,9 @@ function openCase(x){
       var v=0,l=0;
       stats='<table class="cs-stats"><thead><tr><th>Platform</th><th>Views</th><th>Likes</th></tr></thead><tbody>'+PLAT.map(function(p){
         var s=w.stats[p[0]];if(!s)return '<tr><td>'+p[1]+'</td><td class="none" colspan="2">Not posted yet</td></tr>';
+        if(typeof s==='string')return '<tr><td>'+p[1]+'</td><td class="none" colspan="2">'+esc(s)+'</td></tr>';
         v+=s[0];l+=s[1];return '<tr><td>'+p[1]+'</td><td>'+num(s[0])+'</td><td>'+num(s[1])+'</td></tr>';
-      }).join('')+'</tbody><tfoot><tr><td>Total</td><td>'+num(v)+'</td><td>'+num(l)+'</td></tr></tfoot></table><div class="cs-k cs-asof">Public counts as of '+esc(x.asOf)+'</div>';
+      }).join('')+'</tbody><tfoot><tr><td>Total</td><td>'+num(v)+'</td><td>'+num(l)+'</td></tr></tfoot></table><div class="cs-k cs-asof">Counts as of '+esc(x.asOf)+'</div>';
       V+=v;L+=l;
     }else stats='<span class="cs-where">'+esc(w.where||'Live on the online menu')+'</span>';
     var kind=w.kind||(w.photos?'Photos':'Short-form video');
@@ -524,9 +529,21 @@ function openCase(x){
   var jump='<div class="cs-jump" role="group" aria-label="Show">'+secs.map(function(k){return '<button type="button" data-j="'+k[0]+'">'+k[1]+'<i>'+by[k[0]].length+'</i></button>'}).join('')+'</div>';
   var rows=secs.map(function(k){return '<section class="cs-sec" data-sec="'+k[0]+'" aria-label="'+k[1]+'">'+by[k[0]].join('')+'</section>'}).join('');
   caseEl.setAttribute('aria-label',x.t+' case study');
+  var gain='',tot='<div><b>'+num(V)+'</b><span class="cs-k">Views</span></div><div><b>'+num(L)+'</b><span class="cs-k">Likes</span></div>';
+  if(x.gain){
+    var g=[0,0,0,0,0],fol=[];
+    PLAT.forEach(function(p){
+      var a=x.gain[p[0]];if(!a)return;
+      a.forEach(function(n,i){g[i]+=n});
+      fol.push(p[1]+(a[3]===a[4]?' steady at '+num(a[4]):' '+num(a[3])+' to '+num(a[4])));
+    });
+    var up=g[4]-g[3];tot='';
+    gain='<div class="cs-gain"><div class="cs-k">Since I joined · '+esc(x.gain.from)+'</div><div class="cs-big"><div><b>'+num(g[1])+'</b><span class="cs-k">Views</span></div><div><b>'+num(g[2])+'</b><span class="cs-k">Likes</span></div><div><b>'+(up>0?'+':'')+num(up)+'</b><span class="cs-k">Followers</span></div></div>'+
+      '<p>From all '+g[0]+' TikTok and Instagram posts since then. Followers: '+fol.join(', ')+'. Counts as of '+esc(x.asOf)+'.</p></div>';
+  }
   caseEl.innerHTML='<div class="cs-in"><button class="cs-back" type="button">‹ Marketing</button>'+
     '<div class="cs-hero"><div class="cs-logo"><img src="'+x.poster+'" alt="'+esc(x.t)+' logo"></div><div class="cs-txt"><div class="cs-k">Client · '+esc(x.d)+'</div><h2>'+esc(x.t)+'</h2><p>'+esc(x.about||'')+'</p></div>'+
-    '<div class="cs-facts"><div><b>'+esc(x.since)+'–now</b><span class="cs-k">Working together</span></div><div><b>'+x.works.length+'</b><span class="cs-k">Pieces</span></div><div><b>'+num(V)+'</b><span class="cs-k">Views</span></div><div><b>'+num(L)+'</b><span class="cs-k">Likes</span></div></div></div>'+
+    gain+'<div class="cs-facts"><div><b>'+esc(x.since)+'–now</b><span class="cs-k">Working together</span></div><div><b>'+x.works.length+'</b><span class="cs-k">Pieces</span></div>'+tot+'</div></div>'+
     jump+rows+'</div>';
   if(secs[0])showSec(secs[0][0]);
   caseEl.scrollTop=0;caseEl.classList.add('on');
