@@ -31,6 +31,9 @@
      gain:{from:'Nov 26, 2026',tiktok:[9,3820,142,523,528],instagram:[10,29127,444,2800,2800]},
      /* stats = [views, likes] per platform, read by hand from the account insights on asOf; null = not posted there yet; text = shown as it is */
      asOf:'Dec 30, 2026',works:[
+      {t:'New Year’s Wrap Up 2026',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-new-years-wrap-up.mp4',clip:M+'vxk-newyear.mp4',poster:M+'vxk-newyear.jpg',tall:true,
+       blurb:'A 46-second thank-you to their customers, and the last video of 2026. It opens on a neon 2026 sign that flickers out, runs through the year’s events and food, and ends with a brick wall dropping in and a 2027 sign lighting up. Animated captions, sound matched to the lights and music.',
+       where:'Posted on Instagram and TikTok'},
       {t:'Nihari Birria Tacos: The Taste Test',d:'Virtual X Kitchen · Short-form video',when:'Dec 2026',src:'vxk-nihari-taste-test.mp4',clip:M+'vxk-nihari.mp4',poster:M+'vxk-nihari.jpg',tall:true,
        blurb:'A 1:50 cooking reel with Chef Nomie: from cutting the beef and slow cooking it to crisping the tortillas, the first bites and a naan version. Voice-over, animated captions, sound effects and music.',
        stats:{tiktok:[662,32],instagram:[2100,60],youtube:null}},
